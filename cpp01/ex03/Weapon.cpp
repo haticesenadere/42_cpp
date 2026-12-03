@@ -1,0 +1,20 @@
+#include "Weapon.hpp"
+
+Weapon::Weapon(std::string type) : type(type)
+{
+}
+
+Weapon::~Weapon() 
+{
+
+}
+
+const std::string& Weapon::getType(void) const
+{
+    return type;
+}
+
+void Weapon::setType(const std::string& newType)
+{
+    type = newType;
+}
