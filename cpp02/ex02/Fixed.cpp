@@ -124,15 +124,6 @@ Fixed Fixed::operator+(const Fixed& other) const
     return (result);
 }
 
-Fixed& Fixed::operator+(const Fixed& other) const
-{
-    Fixed result;
-
-    result._rawBits = _rawBits + other._rawBits;
-
-    return (result);
-}
-
 Fixed Fixed::operator-(const Fixed& other) const
 {
     Fixed result;

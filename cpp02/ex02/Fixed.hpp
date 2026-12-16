@@ -10,26 +10,20 @@ class Fixed
         static const int _fractionalBits = 8;
 
     public:
-
-        // Orthodox Canonical Form
         Fixed();
         Fixed(const Fixed& other);
         Fixed& operator=(const Fixed& other);
         ~Fixed();
 
-        // Constructors
         Fixed(const int value);
         Fixed(const float value);
 
-        // Getter & Setter
         int getRawBits(void) const;
         void setRawBits(int const raw);
 
-        // Conversion functions
         float toFloat(void) const;
         int toInt(void) const;
 
-        // Comparison operators
         bool operator>(const Fixed& other) const;
         bool operator<(const Fixed& other) const;
         bool operator>=(const Fixed& other) const;
@@ -37,20 +31,17 @@ class Fixed
         bool operator==(const Fixed& other) const;
         bool operator!=(const Fixed& other) const;
 
-        // Arithmetic operators
         Fixed operator+(const Fixed& other) const;
         Fixed operator-(const Fixed& other) const;
         Fixed operator*(const Fixed& other) const;
         Fixed operator/(const Fixed& other) const;
 
-        // Increment / Decrement
         Fixed& operator++();
         Fixed operator++(int);
 
         Fixed& operator--();
         Fixed operator--(int);
 
-        // Static member functions
         static Fixed& min(Fixed& a, Fixed& b);
 
         static const Fixed& min(const Fixed& a,

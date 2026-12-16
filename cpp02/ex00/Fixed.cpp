@@ -7,7 +7,6 @@ Fixed::Fixed() : _rawBits(0)
     std::cout << "Default constructor called" << std::endl;
 }
 
-
 int Fixed::getRawBits(void) const 
 {
     std::cout << "getRawBits member function called"
@@ -18,7 +17,7 @@ int Fixed::getRawBits(void) const
 
 void Fixed::setRawBits(int const raw)
 {
-   this->_rawBits = raw;
+    _rawBits = raw;
 }
 
 Fixed::Fixed(const Fixed& other)
@@ -34,12 +33,12 @@ Fixed& Fixed::operator=(const Fixed& other)
               << std::endl; 
     if (this != &other)
     {
-        this->_rawBits = other._rawBits;
+        this->_rawBits = other.getRawBits();
     }
     return (*this);
 }
 
 Fixed::~Fixed()
 {
-    std::cout << "Destructor called" << std::endl; 
+    std::cout << "Destructor called" << std::endl;
 }

@@ -47,8 +47,8 @@ Fixed::Fixed(const int value)
     std::cout << "Int constructor called"
               << std::endl;
 
-    int scale = 1 << _fractionalBits;
-    int raw = value * scale;
+    const int scale = 1 << _fractionalBits;
+    const int raw = value * scale;
     this->_rawBits = raw;
 }
 
@@ -57,17 +57,16 @@ Fixed::Fixed(const float value)
     std::cout << "Float constructor called"
               << std::endl;
 
-    int scale = 1 << _fractionalBits;
-    float scaled = value * scale;
-    float rounded = roundf(scaled);
-    int newRaw = static_cast<int>(rounded);
+    const int scale = 1 << _fractionalBits;
+    const float scaled = value * scale;
+    const int newRaw = static_cast<int>(roundf(scaled));
     this->_rawBits = newRaw;
 }
 
 float Fixed::toFloat(void) const
 {
-    int scale = 1 << _fractionalBits;
-    float result = static_cast<float>(_rawBits) / scale;
+    const int scale = 1 << _fractionalBits;
+    const float result = static_cast<float>(_rawBits) / scale;
     return (result);
 }
 int Fixed::toInt(void) const
